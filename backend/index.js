@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const multer = require('multer');
 const { put } = require('@vercel/blob');
 const path = require('path');
@@ -11,7 +12,13 @@ dotenv.config();
 
 const app = express();
 
+app.use(cors({ origin: ['https://tr-zeta.vercel.app', 'http://localhost:3000'] }));
 app.use(express.json());
+
+// These routes have no admin login check, so product changes are turned off.
+app.use(['/addproduct', '/remove', '/upload'], (req, res) => {
+    res.status(403).json({ success: false, message: "Product changes are disabled" });
+});
 
 // Connect to MongoDB
 mongoose.connect(process.env.MONGODB_URI || process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
