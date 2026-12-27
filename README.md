@@ -1,5 +1,7 @@
 # tr
 
+**Live demo:** [https://tr-zeta.vercel.app/](https://tr-zeta.vercel.app/)
+
 An online clothing store with a React frontend and an Express API.
 
 ## Features
@@ -42,3 +44,7 @@ npm start            # http://localhost:3000
 ```
 
 The frontend calls a deployed backend URL. To use your local backend, replace that URL in `frontend/src`.
+
+---
+
+[My portfolio](https://portfolio-lac-omega-lepimsczrp.vercel.app/) | [GitHub](https://github.com/NoobCrow) | [LinkedIn](https://linkedin.com/in/labibfarhan)
